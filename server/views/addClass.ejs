@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Class</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<h2>Add Class</h2>
+
+<form action="/class/add" method="POST">
+
+<label>Class Name</label>
+
+<input
+type="text"
+name="classname"
+required>
+
+<label>Assign Teacher</label>
+
+<select name="teacher_id">
+
+<option value="">Select Teacher</option>
+
+<% teachers.forEach(function(teacher){ %>
+
+<option value="<%= teacher.id %>">
+
+<%= teacher.fullname %>
+
+</option>
+
+<% }) %>
+
+</select>
+
+<button type="submit">
+
+Save Class
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/classes">
+
+Back
+
+</a>
+
+</body>
+
+</html>

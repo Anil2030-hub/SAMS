@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Classes</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<h2>Class Management</h2>
+
+<a href="/class/add">
+
+Add Class
+
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>ID</th>
+
+<th>Class Name</th>
+
+<th>Teacher</th>
+
+<th>Action</th>
+
+</tr>
+
+<% classes.forEach(function(item){ %>
+
+<tr>
+
+<td><%= item.id %></td>
+
+<td><%= item.classname %></td>
+
+<td><%= item.teacher_name || "Not Assigned" %></td>
+
+<td>
+
+<a href="/class/delete/<%= item.id %>">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+
+<a href="/admin">
+
+Back
+
+</a>
+
+</body>
+
+</html>

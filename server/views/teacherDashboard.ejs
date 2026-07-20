@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Teacher Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header class="app-header">
+
+<img
+src="/images/logo.png"
+alt="Student Attendance Management System Logo"
+class="app-logo"
+>
+
+<div>
+
+<p class="brand-name">Student Attendance Management System</p>
+
+<p class="brand-subtitle">Teacher Portal</p>
+
+</div>
+
+</header>
+
+<h1>Teacher Dashboard</h1>
+
+<h2>Welcome <%= user.fullname %></h2>
+
+<hr>
+
+<h3>Your Classes</h3>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>Class Name</th>
+
+<th>Action</th>
+
+</tr>
+
+<% classes.forEach(function(item){ %>
+
+<tr>
+
+<td><%= item.classname %></td>
+
+<td>
+
+<a href="/attendance?class_id=<%= item.id %>">
+
+Mark Attendance
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+
+<a href="/logout">
+
+Logout
+
+</a>
+
+</body>
+
+</html>

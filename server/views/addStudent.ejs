@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Student</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<h2>Add Student</h2>
+
+<form action="/student/add" method="POST">
+
+<label>Full Name</label>
+
+<input
+type="text"
+name="fullname"
+required>
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+required>
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+required>
+
+<label>Class</label>
+
+<select name="class_id">
+
+<% classes.forEach(function(item){ %>
+
+<option value="<%= item.id %>">
+
+<%= item.classname %>
+
+</option>
+
+<% }) %>
+
+</select>
+
+<button type="submit">
+
+Save Student
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/students">
+
+Back
+
+</a>
+
+</body>
+
+</html>

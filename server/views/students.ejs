@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Students</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<h2>Student Management</h2>
+
+<a href="/student/add">
+
+Add Student
+
+</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Class</th>
+
+<th>Action</th>
+
+</tr>
+
+<% students.forEach(function(student){ %>
+
+<tr>
+
+<td><%= student.id %></td>
+
+<td><%= student.fullname %></td>
+
+<td><%= student.email %></td>
+
+<td><%= student.classname %></td>
+
+<td>
+
+<a href="/student/delete/<%= student.id %>">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+
+<a href="/admin">
+
+Back
+
+</a>
+
+</body>
+
+</html>

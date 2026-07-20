@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+
+Attendance Reports
+
+</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<h1>
+
+Attendance Reports
+
+</h1>
+
+<form action="/reports" method="POST">
+
+<label>
+
+Select Class
+
+</label>
+
+<select name="class_id">
+
+<% classes.forEach(function(item){ %>
+
+<option
+
+value="<%= item.id %>"
+
+<%= selectedClass==item.id ? "selected":"" %>
+
+>
+
+<%= item.classname %>
+
+</option>
+
+<% }) %>
+
+</select>
+
+<button>
+
+Generate Report
+
+</button>
+
+</form>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>
+
+Student
+
+</th>
+
+<th>
+
+Date
+
+</th>
+
+<th>
+
+Status
+
+</th>
+
+</tr>
+
+<% report.forEach(function(item){ %>
+
+<tr>
+
+<td>
+
+<%= item.fullname %>
+
+</td>
+
+<td>
+
+<%= item.attendance_date %>
+
+</td>
+
+<td>
+
+<%= item.status %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<hr>
+
+<% if(report.length>0){ %>
+
+<a href="/reports/csv/<%= selectedClass %>">
+
+Download CSV
+
+</a>
+
+&nbsp;&nbsp;
+
+<a href="/reports/pdf/<%= selectedClass %>">
+
+Download PDF
+
+</a>
+
+<% } %>
+
+<br>
+
+<a href="/admin">
+
+Back
+
+</a>
+
+</body>
+
+</html>

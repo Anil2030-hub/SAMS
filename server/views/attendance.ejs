@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Attendance</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<h2>Attendance Management</h2>
+
+<h3>
+
+Class :
+<%= selectedClass %>
+
+</h3>
+
+<form action="/attendance/save" method="POST">
+
+<input
+
+type="hidden"
+
+name="class_id"
+
+value="<%= selectedClass %>"
+
+>
+
+<table border="1">
+
+<tr>
+
+<th>Student</th>
+
+<th>Status</th>
+
+</tr>
+
+<% students.forEach(function(student){ %>
+
+<tr>
+
+<td>
+
+<%= student.fullname %>
+
+</td>
+
+<td>
+
+<select
+name="attendance[<%= student.id %>]">
+
+<option value="Present">
+
+Present
+
+</option>
+
+<option value="Absent">
+
+Absent
+
+</option>
+
+</select>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+
+<button>
+
+Save Attendance
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/teacher">
+
+Back
+
+</a>
+
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Teachers</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<h2>Teacher Management</h2>
+
+<a href="/teacher/add">
+
+Add Teacher
+
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Action</th>
+
+</tr>
+
+<% teachers.forEach(function(teacher){ %>
+
+<tr>
+
+<td><%= teacher.id %></td>
+
+<td><%= teacher.fullname %></td>
+
+<td><%= teacher.email %></td>
+
+<td>
+
+<a href="/teacher/edit/<%= teacher.id %>">
+
+Edit
+
+</a>
+
+|
+
+<a href="/teacher/delete/<%= teacher.id %>">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+
+<a href="/admin">
+
+Back
+
+</a>
+
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header class="app-header">
+
+<img
+src="/images/logo.png"
+alt="Student Attendance Management System Logo"
+class="app-logo"
+>
+
+<div>
+
+<p class="brand-name">Student Attendance Management System</p>
+
+<p class="brand-subtitle">Attendance Portal</p>
+
+</div>
+
+</header>
+
+<h1>Admin Dashboard</h1>
+
+<h2>Welcome <%= user.fullname %></h2>
+
+<hr>
+
+<h3>Admin Menu</h3>
+
+<ul>
+
+<li><a href="/teachers">Manage Teachers</a></li>
+
+<li><a href="/students">Manage Students</a></li>
+
+<li><a href="/classes">Manage Classes</a></li>
+
+<li><a href="/reports">Attendance Reports</a></li>
+
+<li><a href="/logout">Logout</a></li>
+
+</ul>
+
+</body>
+
+</html>
